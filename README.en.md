@@ -354,15 +354,20 @@ Lists all configured backups.
 
 Creates a short random hex string and adds it to the archivename.
 
-**`--backupDownload=[Name of the backup]`**<br>
+**`--backupPostHandling=[Name of the backup]`**<br>
 
-Downloads a specific archive of the selected backup as a `.tar` file (the archive is selected interactively afterward).<br>
-The file is saved to the path specified in `config.json` (under `BackupDownloadPath`).
+After execution, the script first lists all available archives for the selected backup job.<br>
+It then expects user input in the format `{command}:{archive_name}`:
+
+| Command              | Description                                                                      | Example               |
+| :------------------- | :------------------------------------------------------------------------------- | :-------------------- |
+| `list:<archive>`     | Lists all files and folders inside the selected archive.                         | `list:2026-12-09`     |
+| `download:<archive>` | Exports the selected archive as a `.tar` file into the configured target folder. | `download:2026-12-09` |
 
 Backups with spaces in their names must be enclosed in `"`.
 
-- `--backupDownload="Software 1"` <= Correct
-- `--backupDownload=Software 1` <= Incorrect
+- `--backupPostHandling="Software 1"` <= Correct
+- `--backupPostHandling=Software 1` <= Incorrect
 
 # Monitoring
 

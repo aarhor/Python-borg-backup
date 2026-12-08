@@ -625,10 +625,10 @@ def borg_postbackuphandling(json_data, json_data_current_backup, Logging_file):
                         continue
 
                     LOG_INFO(y, Logging_file, json_data)
-                    return 0
+                return 0
             case ["download", parameter]:
                 LOG_INFO(
-                    f'You took the archive "{archivename}" for the download.',
+                    f'You took the archive "{parameter}" for the download.',
                     Logging_file,
                     json_data,
                 )
