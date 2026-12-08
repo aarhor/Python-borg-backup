@@ -31,10 +31,8 @@ def start_backup_routine():
                 if Name == BackupName_Downlaod:
                     Logging_Folder_Filename = f"{Logfolder}{Name}/{datetime.now().strftime("%Y-%m-%d %H-%M-%S")}.log"
                     os.environ["BORG_PASSPHRASE"] = backup["EncryptionPwd"]
-                    os.environ["BORG_RELOCATED_REPO_ACCESS_IS_OK"] = json_data[
-                        "General"
-                    ]["Allow Relocated Repos"]
-                    borg_get_all_backups(json_data, backup, Logging_Folder_Filename)
+                    os.environ["BORG_RELOCATED_REPO_ACCESS_IS_OK"] = json_data["General"]["Allow Relocated Repos"]
+                    borg_postbackuphandling(json_data, backup, Logging_Folder_Filename)
 
             exit()
         i = i + 1
