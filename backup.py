@@ -22,9 +22,9 @@ def start_backup_routine():
 
     i = 0
     for arg in sys.argv:
-        if arg.startswith("--backupDownload="):
+        if arg.startswith("--backupPostHandling="):
             BackupName_Downlaod = (
-                f"{sys.argv[i].replace("--backupDownload=", "").replace("\"","")}"
+                f"{sys.argv[i].replace("--backupPostHandling=", "").replace("\"","")}"
             )
             for backup in json_data["backup"]:
                 Name = backup["Name"]
