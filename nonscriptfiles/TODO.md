@@ -7,6 +7,8 @@
     - [ ] Dauer der Sicherung
   - [ ] healthcheck.io Integration
 - [ ] Global excludes
+- [ ] --remotePath Angabe
+- [ ] Archiv löschen im PostbackupHandling
 
 # Erledigt
 
