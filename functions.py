@@ -574,7 +574,7 @@ def borg_update_check(json_data):
         return "status-success", f"🟩 Borg is up to date ({borg_version_current})"
 
 
-def borg_get_all_backups(json_data, json_data_current_backup, Logging_file):
+def borg_postbackuphandling(json_data, json_data_current_backup, Logging_file):
     Name = json_data_current_backup["Name"]
     RemoteRepo = json_data_current_backup["RemoteRepo"].replace("{$Name}", Name)
     Args_process = ["borg", "list", f"{RemoteRepo}"]
@@ -600,41 +600,51 @@ def borg_get_all_backups(json_data, json_data_current_backup, Logging_file):
             LOG_INFO(y, Logging_file, json_data)
 
         LOG_INFO(
-            "Please choose the Backup which you want to download. Use the archivename.",
+            "Please use one of the supported commands for the backup handling. Use the Format {command}:{Name of Archive}",
             Logging_file,
             json_data,
         )
 
         LOG_INFO(
-            'Use "list:{Name of Archive}" to list all files in the backup.',
+            "Supported commands:\n"
+            "- list     : List all files in the archive.\n"
+            "- download : Download the files from the archive to the configured folder from the config file.",
             Logging_file,
             json_data,
         )
         archivename = input()
 
-        if archivename.startswith("list:"):
-            archivename = archivename.replace("list:", "")
-            Args_process = ["borg", "list", f"{RemoteRepo}::{archivename}"]
-            proc = execute_write_command(Args_process, Logging_file, json_data)
-            returnstats = proc.stdout.decode().split("\n")
+        match archivename.split(":", 1):
+            case ["list", parameter]:
+                Args_process = ["borg", "list", f"{RemoteRepo}::{parameter}"]
+                proc = execute_write_command(Args_process, Logging_file, json_data)
+                returnstats = proc.stdout.decode().split("\n")
 
-            for y in returnstats:
-                if y == "":
-                    continue
+                for y in returnstats:
+                    if y == "":
+                        continue
 
-                LOG_INFO(y, Logging_file, json_data)
-        else:
-            LOG_INFO(
-                f'You took the archive "{archivename}" for the download.',
-                Logging_file,
-                json_data,
-            )
+                    LOG_INFO(y, Logging_file, json_data)
+                return 0
+            case ["download", parameter]:
+                LOG_INFO(
+                    f'You took the archive "{parameter}" for the download.',
+                    Logging_file,
+                    json_data,
+                )
 
-            borg_export_tar(
-                json_data, json_data_current_backup, Logging_file, archivename
-            )
+                borg_export_tar(
+                    json_data, json_data_current_backup, Logging_file, parameter
+                )
 
-            return 0
+                return 0
+            case _:
+                LOG_ERROR(
+                    f"Please use one of the supported commands.",
+                    Logging_file,
+                    json_data,
+                )
+                return 2
 
 
 def borg_export_tar(json_data, json_data_current_backup, Logging_file, archivename):

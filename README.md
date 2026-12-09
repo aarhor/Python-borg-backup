@@ -350,15 +350,20 @@ Listet alle konfigurierten Sicherungen auf.
 
 Erzeugt einen kurzen zufälligen hexadezimalen String und fügt den an das Ende des Archivnamens an.
 
-**`--backupDownload=[Name der Sicherung]`**<br>
+**`--backupPostHandling=[Name der Sicherung]`**<br>
 
-Lädt ein bestimmtes Archiv der gewählten Sicherung als `.tar`-Datei herunter (die Auswahl des Archivs erfolgt anschließend interaktiv).<br>
-Die Datei wird unter dem Pfad gespeichert, der in der `config.json` (unter `BackupDownloadPath`) angegeben ist.
+Nach dem Aufruf listet das Skript zunächst alle verfügbaren Archive des gewählten Backup-Jobs auf.<br>
+Anschließend wird eine Ausgabe im Format `{befehl}:{archivname}` erwartet:
+
+| Befehl              | Beschreibung                                                                      | Beispiel              |
+| :------------------ | :-------------------------------------------------------------------------------- | :-------------------- |
+| `list:<archiv>`     | Listet alle Dateien und Ordner innerhalb des gewählten Archivs auf.               | `list:2026-12-09`     |
+| `download:<archiv>` | Exportiert das gewählte Archiv als `.tar`-Datei in den konfigurierten Zielordner. | `download:2026-12-09` |
 
 Sicherungen mit Leerzeichen im Namen müssen mit `"` umschlossen werden.
 
-- `--backupDownload="Software 1"` <= Knorke
-- `--backupDownload=Software 1` <= Nicht so Knorke
+- `--backupPostHandling="Software 1"` <= Knorke
+- `--backupPostHandling=Software 1` <= Nicht so Knorke
 
 # Monitoring
 
