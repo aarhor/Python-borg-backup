@@ -1,4 +1,4 @@
-import json, glob, subprocess, re, sys
+import json, glob, subprocess, re, os
 from datetime import datetime, timedelta
 from Logging import *
 from pathlib import Path
@@ -553,7 +553,7 @@ def borg_update_check(json_data):
     proc = execute_write_command(Args_process, Logging_file, json_data)
     borg_version_current = proc.stdout.decode().replace("\n", "").replace("borg ", "")
 
-    if (borg_version_new != borg_version_current) & (not borg_version_new_prerelease):
+    if (borg_version_new != borg_version_current) and (not borg_version_new_prerelease):
         LOG_WARNING(
             f"There is a new version of borg avaible ({borg_version_current} => {borg_version_new}).",
             Logging_file,
