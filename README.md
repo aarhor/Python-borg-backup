@@ -293,30 +293,31 @@ Der Empfänger der Mail. Es ist auch möglich einen Namen mitzugeben. `BorgBacku
 
 ## Skript Parameter
 
-**`--config_file="[Pfad zur config Datei]"`**<br>
+**`--config_file "[Pfad zur config Datei]"` (`-c`)**<br>
 
-Über den Parameter `--config_file=` ist es möglich die config Datei aus einem anderen Verzeichnis zu starten.
+Über den Parameter `--config_file` ist es möglich die config Datei aus einem anderen Verzeichnis zu starten.
 
-**`--repo_init`**<br>
+**`--repo_init` (`-ri`)**<br>
 
 Initiiert alle repos wo die Einstellung `Repo_Initialized` auf `False` gestellt ist. Nach der Einrichtung muss `Repo_Initialized` auf `True` umgestellt werden!
 
 > [!NOTE]
 > Mit dieser Einstellung wird nach der erfolgreichen Initiierung keine Sicherung angelegt.
 
-**`--key_export`**<br>
+**`--key_export` (`-ke`)**<br>
 
 Erstellt eine Sicherung aller Schlüssel und erstellt im Ordner `export` eine Textdatei die ausgedruckt werden kann und bei Bedarf wieder importiert werden kann. Ein Import wird aktuell nicht unterstützt und muss manuell erfolgen.<br>
 Der benötigte Befehl ist in der Datei hinterlegt.
 
-**`--single_import=[Name der Sicherung]`**<br>
+**`--single_import "[Name der Sicherung]"` (`-si`)**<br>
 
 Startet nur eine einzelne Sicherung.
 
 Sicherungen mit Leerzeichen im Namen müssen mit `"` umschlossen werden.
 
-- `--single_import="Software 1"` <= Knorke
-- `--single_import=Software 1` <= Nicht so Knorke
+- `--single_import "Software 1"` <= Knorke
+- `--single_import Software 1` <= Nicht so Knorke
+  => Verursacht folgenden Fehler: `backup.py: error: unrecognized arguments: 1`
 
 **`--verify-data`**<br>
 
@@ -332,7 +333,7 @@ Prüft vor der eigentlichen Sicherung auch alle vorhandene Dateien auf Integrit�
 
 Überspringt den check der vor der Sicherung durchgeführt wird.
 
-**`--list`**<br>
+**`--list` (`-l`)**<br>
 
 Listet alle konfigurierten Sicherungen auf.
 
@@ -346,11 +347,11 @@ Listet alle konfigurierten Sicherungen auf.
 +------------+--------+---------------------+-------+--------------+
 ```
 
-**`--random_arc_string`**<br>
+**`--random_arc_string` (`-rac`)**<br>
 
 Erzeugt einen kurzen zufälligen hexadezimalen String und fügt den an das Ende des Archivnamens an.
 
-**`--backupPostHandling=[Name der Sicherung]`**<br>
+**`--backupPostHandling "[Name der Sicherung]"` (`-bph`)**<br>
 
 Nach dem Aufruf listet das Skript zunächst alle verfügbaren Archive des gewählten Backup-Jobs auf.<br>
 Anschließend wird eine Ausgabe im Format `{befehl}:{archivname}` erwartet:
@@ -362,8 +363,9 @@ Anschließend wird eine Ausgabe im Format `{befehl}:{archivname}` erwartet:
 
 Sicherungen mit Leerzeichen im Namen müssen mit `"` umschlossen werden.
 
-- `--backupPostHandling="Software 1"` <= Knorke
-- `--backupPostHandling=Software 1` <= Nicht so Knorke
+- `--backupPostHandling "Software 1"` <= Knorke
+- `--backupPostHandling Software 1` <= Nicht so Knorke
+  => Verursacht folgenden Fehler: `backup.py: error: unrecognized arguments: 1`
 
 # Monitoring
 

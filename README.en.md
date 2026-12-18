@@ -299,28 +299,29 @@ The recipient address for notification emails. A display name can also be specif
 
 ## Script Parameters
 
-**`--config_file="[Path to the config file]"`**<br>
+**`--config_file "[Path to the config file]"` (`-c`)**<br>
 
-The `--config_file=` parameter allows the script to be started using a configuration file located in a different directory.
+The `--config_file` parameter allows the script to be started using a configuration file located in a different directory.
 
-**`--repo_init`**<br>
+**`--repo_init` (`-ri`)**<br>
 
 Initializes all repositories where `Repo_Initialized` is set to `False`. After the repository has been initialized successfully, `Repo_Initialized` must be changed to `True` manually.
 
 > [!NOTE]
 > No backup is created after a successful initialization when using this option.
 
-**`--key_export`**<br>
+**`--key_export` (`-ke`)**<br>
 
 Creates a backup of all repository keys and generates a text file in the `export` directory. The file can be printed and used later to restore the keys if necessary. Key import is currently not supported by the script and must be performed manually.<br>
 The required Borg command is included in the generated file.
 
-**`--single_import=[Backup Name]`**<br>
+**`--single_import "[Backup Name]"` (`-si`)**<br>
 
 Runs only a single configured backup. Backup names containing spaces must be enclosed in quotation marks.
 
-- `--single_import="Software 1"` <= Correct
-- `--single_import=Software 1` <= Incorrect
+- `--single_import "Software 1"` <= Correct
+- `--single_import Software 1` <= Incorrect
+  => Leads to the error: `backup.py: error: unrecognized arguments: 1`
 
 **`--verify-data`**<br>
 
@@ -336,7 +337,7 @@ Verifies the integrity of all existing repository data before the backup starts.
 
 Skips the repository check that is normally performed before the backup starts.
 
-**`--list`**<br>
+**`--list` (`-l`)**<br>
 
 Lists all configured backups.
 
@@ -350,11 +351,11 @@ Lists all configured backups.
 +------------+--------+---------------------+-------+--------------+
 ```
 
-**`--random_arc_string`**<br>
+**`--random_arc_string` (`-rac`)**<br>
 
 Creates a short random hex string and adds it to the archivename.
 
-**`--backupPostHandling=[Name of the backup]`**<br>
+**`--backupPostHandling "[Name of the backup]"` (`-bph`)**<br>
 
 After execution, the script first lists all available archives for the selected backup job.<br>
 It then expects user input in the format `{command}:{archive_name}`:
@@ -366,8 +367,9 @@ It then expects user input in the format `{command}:{archive_name}`:
 
 Backups with spaces in their names must be enclosed in `"`.
 
-- `--backupPostHandling="Software 1"` <= Correct
-- `--backupPostHandling=Software 1` <= Incorrect
+- `--backupPostHandling "Software 1"` <= Correct
+- `--backupPostHandling Software 1` <= Incorrect
+  => Leads to the error: `backup.py: error: unrecognized arguments: 1`
 
 # Monitoring
 
