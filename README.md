@@ -360,6 +360,7 @@ Anschließend wird eine Ausgabe im Format `{befehl}:{archivname}` erwartet:
 | :------------------ | :-------------------------------------------------------------------------------- | :-------------------- |
 | `list:<archiv>`     | Listet alle Dateien und Ordner innerhalb des gewählten Archivs auf.               | `list:2026-12-09`     |
 | `download:<archiv>` | Exportiert das gewählte Archiv als `.tar`-Datei in den konfigurierten Zielordner. | `download:2026-12-09` |
+| `delete:<archiv>`   | Löscht das angegebene Archiv aus dem Repository.                                  | `delete:2026-12-09`   |
 
 Sicherungen mit Leerzeichen im Namen müssen mit `"` umschlossen werden.
 

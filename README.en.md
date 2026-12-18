@@ -364,6 +364,7 @@ It then expects user input in the format `{command}:{archive_name}`:
 | :------------------- | :------------------------------------------------------------------------------- | :-------------------- |
 | `list:<archive>`     | Lists all files and folders inside the selected archive.                         | `list:2026-12-09`     |
 | `download:<archive>` | Exports the selected archive as a `.tar` file into the configured target folder. | `download:2026-12-09` |
+| `delete:<archive>`   | Delete the specified archive from the repository.                                | `delete:2026-12-09`   |
 
 Backups with spaces in their names must be enclosed in `"`.
 
