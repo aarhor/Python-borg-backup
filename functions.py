@@ -2,7 +2,9 @@ import json, glob, subprocess, re, sys
 from datetime import datetime, timedelta
 from Logging import *
 from pathlib import Path
+from parameter import parse_args
 
+args = parse_args()
 
 def borg_init(json_data, json_data_current_backup, Logging_file, Only_init):
     Name = json_data_current_backup["Name"]
@@ -117,7 +119,7 @@ def borg_create(json_data, json_data_current_backup, Logging_file):
     Pre_BackupCommand = json_data_current_backup["Pre_BackupCommand"]
     Post_BackupCommand = json_data_current_backup["Post_BackupCommand"]
 
-    if "--random_arc_string" in sys.argv:
+    if args.random_arc_string:
         ArchiveName += f"_{os.urandom(3).hex()}"
 
     if Pre_BackupCommand != "":
@@ -319,7 +321,7 @@ def borg_prune(json_data, json_data_current_backup, Logging_file):
     return 0
 
 
-def borg_check(json_data, json_data_current_backup, Logging_file, sys_args):
+def borg_check(json_data, json_data_current_backup, Logging_file):
     Name = json_data_current_backup["Name"]
     RemoteRepo = json_data_current_backup["RemoteRepo"].replace("{$Name}", Name)
     today = datetime.now()
@@ -330,7 +332,7 @@ def borg_check(json_data, json_data_current_backup, Logging_file, sys_args):
         f"{RemoteRepo}",
     ]
 
-    if "--verify-data" in sys_args:
+    if args.verify_data:
         Args_process.insert(2, "--verify-data")
     else:
         if today.strftime("%d") == "01":

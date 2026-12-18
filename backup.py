@@ -1,8 +1,9 @@
-import json, os, sys, shutil, traceback, socket
+import json, os, shutil, traceback, socket
 from datetime import datetime
 from smtp import *
 from Logging import *
 from functions import *
+from parameter import parse_args
 
 Begin_backupprocess = datetime.now()
 
@@ -16,26 +17,22 @@ def start_backup_routine():
     ListforMail = []
     GlobalStatus = 0
 
-    if "--list" in sys.argv:
+    if args.list_backups:
         list_all_backups(json_data)
         exit()
 
-    i = 0
-    for arg in sys.argv:
-        if arg.startswith("--backupPostHandling="):
-            BackupName_Downlaod = (
-                f"{sys.argv[i].replace("--backupPostHandling=", "").replace("\"","")}"
-            )
-            for backup in json_data["backup"]:
-                Name = backup["Name"]
-                if Name == BackupName_Downlaod:
-                    Logging_Folder_Filename = f"{Logfolder}{Name}/{datetime.now().strftime("%Y-%m-%d %H-%M-%S")}.log"
-                    os.environ["BORG_PASSPHRASE"] = backup["EncryptionPwd"]
-                    os.environ["BORG_RELOCATED_REPO_ACCESS_IS_OK"] = json_data["General"]["Allow Relocated Repos"]
-                    borg_postbackuphandling(json_data, backup, Logging_Folder_Filename)
-
-            exit()
-        i = i + 1
+    if args.backupPostHandling:
+        BackupName_Downlaod = f"{(args.backupPostHandling).replace("\"","")}"
+        for backup in json_data["backup"]:
+            Name = backup["Name"]
+            if Name == BackupName_Downlaod:
+                Logging_Folder_Filename = f"{Logfolder}{Name}/{datetime.now().strftime("%Y-%m-%d %H-%M-%S")}.log"
+                os.environ["BORG_PASSPHRASE"] = backup["EncryptionPwd"]
+                os.environ["BORG_RELOCATED_REPO_ACCESS_IS_OK"] = json_data["General"][
+                    "Allow Relocated Repos"
+                ]
+                borg_postbackuphandling(json_data, backup, Logging_Folder_Filename)
+        exit()
 
     returnUpdateCheck = borg_update_check(json_data)
 
@@ -92,12 +89,12 @@ def start_backup_routine():
                         "The repo is initialized.", Logging_Folder_Filename, json_data
                     )
 
-                    if "--skip_pre_check" not in sys.argv:
-                        returnfunc = borg_check(
-                            json_data, backup, Logging_Folder_Filename, sys.argv
-                        )
-                    else:
+                    if args.skip_pre_check:
                         returnfunc = 0
+                    else:
+                        returnfunc = borg_check(
+                            json_data, backup, Logging_Folder_Filename
+                        )
 
                     if returnfunc == 0:
                         returnfunc = borg_create(
@@ -288,26 +285,22 @@ Path_config = f"{os.path.dirname(os.path.abspath(__file__))}/config/config.json"
 Only_Init = False
 Single_Import = False
 Single_Import_Name = ""
+args = parse_args()
 
 
-i = 0
-for arg in sys.argv:
-    if arg.startswith("--config_file="):
-        Path_config = f"{sys.argv[i].replace("--config_file=", "")}"
-    if arg.startswith("--repo_init"):
-        Only_Init = True
-    if arg.startswith("--key_export"):
-        with open(Path_config, "r") as file:
-            json_data = json.load(file)
+if args.config_file:
+    Path_config = args.config_file
+if args.repo_init:
+    Only_Init = True
+if args.key_export:
+    with open(Path_config, "r") as file:
+        json_data = json.load(file)
 
-        borg_key_export(json_data)
-        exit()
-    if arg.startswith("--single_import="):
-        Single_Import = True
-        Single_Import_Name = (
-            f"{sys.argv[i].replace("--single_import=", "").replace("\"","")}"
-        )
-    i = i + 1
+    borg_key_export(json_data)
+    exit()
+if args.single_import:
+    Single_Import = True
+    Single_Import_Name = f"{(args.single_import).replace("\"","")}"
 
 if dependency_check():
     start_backup_routine()
