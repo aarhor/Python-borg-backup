@@ -6,6 +6,7 @@ from parameter import parse_args
 
 args = parse_args()
 
+
 def borg_init(json_data, json_data_current_backup, Logging_file, Only_init):
     Name = json_data_current_backup["Name"]
     RemoteRepo = json_data_current_backup["RemoteRepo"].replace("{$Name}", Name)
@@ -610,13 +611,36 @@ def borg_postbackuphandling(json_data, json_data_current_backup, Logging_file):
         LOG_INFO(
             "Supported commands:\n"
             "- list     : List all files in the archive.\n"
-            "- download : Download the files from the archive to the configured folder from the config file.",
+            "- download : Download the files from the archive to the configured folder from the config file.\n"
+            "- delete   : Deletes the specified archive from the repository.\n"
+            '             WARNING! There is no dry run option. If you want to check the affected files use the "list" command.\n'
+            "- exit     : Close this menue. You don't need to specify any archive.\n",
             Logging_file,
             json_data,
         )
         archivename = input()
 
         match archivename.split(":", 1):
+            case ["exit"]:
+                exit()
+            case ["delete", parameter]:
+                Args_process = ["borg", "delete", f"{RemoteRepo}::{parameter}", "--stats"]
+                proc = execute_write_command(Args_process, Logging_file, json_data)
+                returnstats = proc.stderr.decode().split("\n")
+
+                for y in returnstats:
+                    if y == "":
+                        continue
+
+                    LOG_INFO(y, Logging_file, json_data)
+
+                subprocess.run(
+                    [
+                        "borg",
+                        "compact",
+                        f"{RemoteRepo}",
+                    ],
+                )
             case ["list", parameter]:
                 Args_process = ["borg", "list", f"{RemoteRepo}::{parameter}"]
                 proc = execute_write_command(Args_process, Logging_file, json_data)
